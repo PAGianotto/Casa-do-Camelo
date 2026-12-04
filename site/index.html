@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa do Camelo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="imgs/Camelo.png">
+    <script src="scriptindex.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container-header">
+            <a class="logo" href="index.html">
+                <img src="imgs/Camelo.png" alt="Logo Casa do Camelo">
+                <h1>Casa do Camelo</h1>
+            </a>
+            <nav>
+                <a href="index.html" class="ativo">Início</a>
+                <a href="form.html">+ Cadastrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="titulo-pagina">Repacks, mods, ROMs e romhacks</h2>
+        <p class="subtitulo">Tudo em português, num lugar só.</p>
+
+        <div class="filtros" id="filtros">
+            <button class="ativo" data-tipo="Todos">Todos</button>
+            <button data-tipo="Repack">Repacks</button>
+            <button data-tipo="Mod">Mods</button>
+            <button data-tipo="ROM">ROMs</button>
+            <button data-tipo="Romhack">Romhacks</button>
+        </div>
+
+        <!-- Os cards são criados pelo scriptindex.js -->
+        <div class="todosCards" id="todosCards">
+            <p class="vazio">Carregando...</p>
+        </div>
+    </main>
+</body>
+</html>

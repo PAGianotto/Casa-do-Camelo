@@ -1,0 +1,397 @@
+/* ===== Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --fundo: #2a1a33;
+    --painel: #3a2445;
+    --roxo: #6a1b9a;
+    --roxo-claro: #9c4dcc;
+    --destaque: #d500f9;
+    --texto: #f3e9f7;
+    --texto-fraco: #c7b3d1;
+    --perigo: #e53950;
+    --raio: 10px;
+}
+
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ===== Cabeçalho ===== */
+header {
+    background-color: rebeccapurple;
+    border-bottom: 3px solid darkslateblue;
+}
+
+.container-header {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 50px;
+    height: 50px;
+}
+
+.logo h1 {
+    font-size: 1.4rem;
+}
+
+nav {
+    display: flex;
+    gap: 8px;
+}
+
+nav a {
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    background-color: darkviolet;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+nav a:hover,
+nav a.ativo {
+    background-color: var(--destaque);
+}
+
+/* ===== Área principal ===== */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 16px 60px;
+}
+
+.titulo-pagina {
+    margin-bottom: 6px;
+}
+
+.subtitulo {
+    color: var(--texto-fraco);
+    margin-bottom: 24px;
+}
+
+/* Filtros da home */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.filtros button {
+    background: var(--painel);
+    color: var(--texto);
+    border: 1px solid var(--roxo-claro);
+    padding: 6px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.filtros button.ativo {
+    background: var(--destaque);
+    border-color: var(--destaque);
+}
+
+/* ===== Card de jogo ===== */
+.todosCards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--roxo);
+    border: 2px solid #5a2d91;
+    border-radius: var(--raio);
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: #1c1022;
+}
+
+.card-sem-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+}
+
+.card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+}
+
+.card-titulo {
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.card-titulo a {
+    text-decoration: none;
+}
+
+.card-titulo a:hover {
+    text-decoration: underline;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tag {
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.tag-tipo {
+    background: var(--destaque);
+}
+
+.card-descricao {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--texto-fraco);
+    /* corta em 4 linhas */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-acoes {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+}
+
+/* ===== Botões ===== */
+.btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: white;
+    background-color: var(--destaque);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn:hover {
+    background-color: #ea80fc;
+}
+
+.btn-secundario {
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.btn-secundario:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.btn-perigo {
+    background-color: var(--perigo);
+}
+
+.btn-perigo:hover {
+    background-color: #ff6378;
+}
+
+.card-acoes .btn {
+    flex: 1;
+}
+
+.vazio {
+    color: var(--texto-fraco);
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 0;
+}
+
+/* ===== Formulário ===== */
+.form-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 30px;
+    align-items: start;
+}
+
+.formulario {
+    background: var(--painel);
+    padding: 24px;
+    border-radius: var(--raio);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.linha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    font-size: 0.9rem;
+}
+
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--roxo-claro);
+    background: #24152b;
+    color: var(--texto);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--destaque);
+    border-color: transparent;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.previa h2 {
+    font-size: 1rem;
+    color: var(--texto-fraco);
+    margin-bottom: 10px;
+}
+
+.previa {
+    position: sticky;
+    top: 20px;
+}
+
+/* ===== Página do card (detalhe) ===== */
+.banner {
+    height: 320px;
+    background-color: #1c1022;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 30%, var(--fundo));
+}
+
+.detalhe {
+    max-width: 800px;
+    margin: -120px auto 0;
+    padding: 0 16px 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.detalhe h1 {
+    font-size: 2rem;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.detalhe .tags {
+    margin-bottom: 20px;
+}
+
+.detalhe p {
+    line-height: 1.7;
+    margin-bottom: 24px;
+    white-space: pre-line;
+}
+
+.detalhe .form-botoes {
+    margin-top: 10px;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 760px) {
+    .form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .previa {
+        position: static;
+    }
+
+    .linha {
+        grid-template-columns: 1fr;
+    }
+
+    .logo h1 {
+        font-size: 1.1rem;
+    }
+
+    .detalhe h1 {
+        font-size: 1.5rem;
+    }
+}

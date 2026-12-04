@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar jogo - Casa do Camelo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="imgs/Camelo.png">
+    <!-- scriptindex.js primeiro: ele tem a função criarCard() que a prévia usa -->
+    <script src="scriptindex.js" defer></script>
+    <script src="scriptForm.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="container-header">
+            <a class="logo" href="index.html">
+                <img src="imgs/Camelo.png" alt="Logo Casa do Camelo">
+                <h1>Casa do Camelo</h1>
+            </a>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="form.html" class="ativo">+ Cadastrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="titulo-pagina" id="tituloForm">Cadastrar jogo</h2>
+        <p class="subtitulo">Preencha os campos e veja o card mudando ao lado.</p>
+
+        <div class="form-layout">
+            <form class="formulario" id="meuFormulario">
+                <div class="campo">
+                    <label for="titulo">Nome do jogo *</label>
+                    <input type="text" id="titulo" name="titulo" placeholder="ex. Pokémon FireRed" required>
+                </div>
+
+                <div class="linha">
+                    <div class="campo">
+                        <label for="tipo">Tipo</label>
+                        <select id="tipo" name="tipo">
+                            <option value="Repack">Repack</option>
+                            <option value="Mod">Mod</option>
+                            <option value="ROM">ROM</option>
+                            <option value="Romhack">Romhack</option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="plataforma">Plataforma</label>
+                        <input type="text" id="plataforma" name="plataforma" placeholder="ex. PC, GBA, SNES">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="imagem">URL da imagem</label>
+                    <input type="url" id="imagem" name="imagem" placeholder="https://...">
+                </div>
+
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <textarea id="descricao" name="descricao" placeholder="Fale sobre o jogo, tradução, o que muda no mod..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="link">Link de download</label>
+                    <input type="url" id="link" name="link" placeholder="https://...">
+                </div>
+
+                <div class="form-botoes">
+                    <button type="submit" class="btn" id="btnSalvar">Salvar</button>
+                    <button type="button" class="btn btn-perigo" id="btnExcluir" hidden>Excluir</button>
+                    <a href="index.html" class="btn btn-secundario">Cancelar</a>
+                </div>
+            </form>
+
+            <aside class="previa">
+                <h2>Prévia do card</h2>
+                <div id="previa"></div>
+            </aside>
+        </div>
+    </main>
+</body>
+</html>
